@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment secrets
+.env
+*.env.local
+
+# Generated docs & output
+graphmind-out/
+
+# Logs
+*.log
+*.txt
+server-out.*
+server-err.*
+server.log
+
+# Neo4j local data (kept outside repo)
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Graphmind runtime state
+.graphmind/sessions/
+.graphmind/*.lock
+
+# Null file (accidental)
+null
+
+# Benchmark / scratch project
+bench-project/
+
+# Exported CSV dumps
+*.csv
+
+# Claude Code local transcripts & caches
+.claude/projects/
+.claude/todos/
+
+# Graphmind config keeps the projectId — exclude to avoid leaking paths
+.graphmind/config.json

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphmind</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.29.2/cytoscape.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Sidebar ── -->
+    <aside id="sidebar">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span id="project-name">Graphmind</span>
+      </div>
+
+      <div id="project-selector"></div>
+      <div id="user-selector"></div>
+
+      <nav>
+        <button class="nav-btn active" data-panel="graph">
+          <span class="nav-icon">⬡</span> Graph
+        </button>
+        <button class="nav-btn" data-panel="search">
+          <span class="nav-icon">⌕</span> Search
+        </button>
+        <button class="nav-btn" data-panel="arch">
+          <span class="nav-icon">⊞</span> Architecture
+        </button>
+        <button class="nav-btn" data-panel="docs">
+          <span class="nav-icon">≡</span> Docs & Wiki
+        </button>
+        <button class="nav-btn" data-panel="sessions">
+          <span class="nav-icon">◷</span> Sessions
+        </button>
+        <button class="nav-btn" data-panel="chat">
+          <span class="nav-icon">✦</span> AI Chat
+        </button>
+      </nav>
+
+      <div id="stats-bar">
+        <div class="stat"><span id="stat-files">—</span><label>Files</label></div>
+        <div class="stat"><span id="stat-symbols">—</span><label>Symbols</label></div>
+        <div class="stat"><span id="stat-sessions">—</span><label>Sessions</label></div>
+        <div class="stat"><span id="stat-calls">—</span><label>Calls</label></div>
+      </div>
+
+      <!-- Node detail panel (shown on click) -->
+      <div id="node-detail" class="hidden">
+        <div class="detail-header">
+          <span id="detail-label-badge"></span>
+          <button id="btn-close-detail">✕</button>
+        </div>
+        <h3 id="detail-title"></h3>
+        <dl id="detail-props"></dl>
+        <div id="detail-actions"></div>
+      </div>
+    </aside>
+
+    <!-- ── Main content ── -->
+    <main id="content">
+
+      <!-- Graph Panel -->
+      <div id="panel-graph" class="panel active">
+        <div id="graph-toolbar">
+          <div class="toolbar-left">
+            <div class="filter-chips" id="label-filters"></div>
+          </div>
+          <div class="toolbar-right">
+            <input id="graph-search" type="text" placeholder="Find node…" autocomplete="off">
+            <button id="btn-layout" title="Change layout">⊹ Layout</button>
+            <button id="btn-fit" title="Fit to screen">⤢ Fit</button>
+            <button id="btn-graph-mode" title="Toggle summary/full">⊛ Summary</button>
+            <button id="btn-refresh-graph" title="Reload graph">↺ Reload</button>
+          </div>
+        </div>
+        <div id="cy"></div>
+        <div id="graph-cap-warn" style="display:none"></div>
+        <div id="graph-legend">
+          <span class="legend-item" style="--c:#58a6ff">● File</span>
+          <span class="legend-item" style="--c:#3fb950">● Symbol</span>
+          <span class="legend-item" style="--c:#f85149">● Bug</span>
+          <span class="legend-item" style="--c:#d29922">● Session</span>
+          <span class="legend-item" style="--c:#bc8cff">● Convention</span>
+          <span class="legend-item" style="--c:#1f6feb">● Project</span>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div id="panel-search" class="panel hidden">
+        <div class="panel-header">
+          <h2>Semantic Search</h2>
+          <p class="panel-sub">Search files, symbols, and concepts across the entire codebase graph.</p>
+        </div>
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="e.g. authentication middleware, graph query, file indexer…" autocomplete="off">
+          <button id="btn-search">Search</button>
+        </div>
+        <div id="search-filters">
+          <label><input type="checkbox" id="sf-files" checked> Files</label>
+          <label><input type="checkbox" id="sf-symbols" checked> Symbols</label>
+        </div>
+        <div id="search-results"></div>
+      </div>
+
+      <!-- Architecture Panel -->
+      <div id="panel-arch" class="panel hidden">
+        <div class="panel-header">
+          <h2>Architecture</h2>
+          <button id="btn-gen-arch" class="action-btn">⚡ Generate</button>
+        </div>
+        <div id="arch-log" class="log-box hidden"></div>
+        <div id="arch-content" class="prose-content"></div>
+      </div>
+
+      <!-- Docs Panel -->
+      <div id="panel-docs" class="panel hidden">
+        <div class="panel-header">
+          <h2>Docs &amp; Wiki</h2>
+          <div class="btn-group">
+            <button id="btn-gen-report" class="action-btn-sm">Report</button>
+            <button id="btn-gen-wiki"   class="action-btn-sm">Wiki</button>
+            <button id="btn-gen-both"   class="action-btn">⚡ Generate All</button>
+          </div>
+        </div>
+        <div id="docs-log" class="log-box hidden"></div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-doc="report">📄 Report</button>
+          <div id="wiki-tab-list" style="display:contents"></div>
+        </div>
+        <div id="docs-content" class="prose-content"></div>
+      </div>
+
+      <!-- Sessions Panel -->
+      <div id="panel-sessions" class="panel hidden">
+        <div class="panel-header"><h2>Session Timeline</h2></div>
+        <div id="session-list"></div>
+        <div id="session-actions" class="hidden">
+          <h3 id="session-actions-title"></h3>
+          <div id="actions-timeline"></div>
+        </div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div id="panel-chat" class="panel hidden">
+        <div class="panel-header">
+          <h2>AI Chat</h2>
+          <p class="panel-sub">Ask questions about your codebase — answers are grounded in the graph.</p>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input-row">
+          <textarea id="chat-input" placeholder="Ask about your code…" rows="2"></textarea>
+          <button id="btn-chat-send">Send</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "graphmind",
+  "version": "0.2.0",
+  "description": "Graph-DB middleware for Claude Code — persistent memory, semantic search, session replay, 25-language parsing",
+  "type": "module",
+  "bin": {
+    "graphmind": "./dist/bin/graphmind.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"const{cpSync,mkdirSync}=require('fs');mkdirSync('dist/src/web/public',{recursive:true});cpSync('src/web/public','dist/src/web/public',{recursive:true});console.log('Assets copied.')\"",
+    "dev": "tsx watch src/web/server.ts",
+    "lint": "tsc --noEmit",
+    "bench:gen": "node scripts/gen-bench-project.mjs --files 200",
+    "bench": "node scripts/run-benchmarks.mjs",
+    "bench:ci": "node scripts/gen-bench-project.mjs --files 200 && node scripts/run-benchmarks.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.91.1",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@xenova/transformers": "^2.17.2",
+    "adm-zip": "^0.5.17",
+    "chokidar": "^3.6.0",
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "multer": "^2.1.1",
+    "neo4j-driver": "^5.27.0",
+    "tree-sitter": "^0.21.1",
+    "tree-sitter-c": "^0.21.4",
+    "tree-sitter-c-sharp": "^0.23.5",
+    "tree-sitter-cpp": "^0.23.4",
+    "tree-sitter-go": "^0.25.0",
+    "tree-sitter-java": "^0.21.0",
+    "tree-sitter-python": "^0.21.0",
+    "tree-sitter-ruby": "^0.23.1",
+    "tree-sitter-rust": "^0.24.0",
+    "tree-sitter-typescript": "^0.21.2",
+    "ts-morph": "^24.0.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
