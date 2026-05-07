@@ -421,7 +421,6 @@ const report = {
   timestamp: new Date().toISOString(),
   graphmindVersion: '0.2.0',
   benchProject: { fileCount, dir: BENCH_DIR },
-  neo4jUri: process.env.NEO4J_URI,
   results,
   summary: { passed, failed, total: scored.length, grade, pct },
 };

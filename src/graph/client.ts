@@ -26,9 +26,15 @@ function loadEnv(): void {
 export function getDriver(): Driver {
   if (driver) return driver;
   loadEnv();
-  const uri = process.env.NEO4J_URI ?? 'bolt://localhost:7687';
-  const user = process.env.NEO4J_USER ?? 'neo4j';
-  const password = process.env.NEO4J_PASSWORD ?? 'neo4j';
+  const uri      = process.env.NEO4J_URI      ?? 'bolt://localhost:7687';
+  const user     = process.env.NEO4J_USER     ?? 'neo4j';
+  const password = process.env.NEO4J_PASSWORD;
+  if (!password) {
+    throw new Error(
+      'NEO4J_PASSWORD is not set. Create a .env file with NEO4J_PASSWORD=<your-password> ' +
+      'or set the environment variable before starting GraphMind.'
+    );
+  }
   driver = neo4j.driver(uri, neo4j.auth.basic(user, password), {
     maxConnectionPoolSize: 10,
     connectionTimeout: 5000,

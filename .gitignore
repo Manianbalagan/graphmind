@@ -45,5 +45,5 @@ bench-project/
 # Claude Code — entire directory is machine-specific
 .claude/
 
-# Graphmind config keeps the projectId — exclude to avoid leaking paths
-.graphmind/config.json
+# Graphmind runtime state — contains local paths and OS username
+.graphmind/
