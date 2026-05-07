@@ -42,9 +42,8 @@ bench-project/
 # Exported CSV dumps
 *.csv
 
-# Claude Code local transcripts & caches
-.claude/projects/
-.claude/todos/
+# Claude Code — entire directory is machine-specific
+.claude/
 
 # Graphmind config keeps the projectId — exclude to avoid leaking paths
 .graphmind/config.json
